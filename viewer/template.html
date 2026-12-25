@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Satellite stereo | Kim &amp; Yoo · Research data</title>
+<style>
+:root{--ink:#152e3b;--quiet:#526670;--line:#ccd7d9;--pale:#eaf2f1;--teal:#006964;--blue:#19639c;--orange:#a74821;--bg:#fbfbf8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:auto;padding:0 4%}a{color:var(--teal);text-underline-offset:3px}header{background:#112e3d;color:white}
+.mast,.row,nav,.rule,.flex{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.mast{padding:15px 0;border-bottom:1px solid #46606b;font-size:13px;color:#d3e2e7}
+.smallcap,.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px}
+.mast strong{color:white}.mast a{color:white;text-decoration:none}.logo{display:inline-flex;gap:10px;align-items:center}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.13}
+h1{font-size:clamp(26px,3.3vw,43px);max-width:940px;padding:24px 0 15px}header p{color:#bdd5dd;font-size:14px;padding-bottom:24px}
+nav{justify-content:flex-start;gap:5px 24px;border-bottom:1px solid var(--line);margin-bottom:25px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}button,select{cursor:pointer;padding:8px 13px;border-radius:4px;border:1px solid #b5c6ca;background:#fff;font-size:14px}
+button:hover,select:hover{background:var(--pale)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d98a39;outline-offset:3px}
+nav button{padding:15px 0 12px;border:0;border-radius:0;background:none;border-bottom:3px solid transparent;font-weight:600;color:var(--quiet)}
+nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}.lead{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;margin-bottom:20px}
+h2{font-size:clamp(26px,3vw,34px)}.eyebrow{color:var(--teal);margin:0 0 5px}.explain{max-width:850px;color:var(--quiet);margin-top:9px}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin:14px 0 20px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}label select{font-weight:400;max-width:100%}
+.cols,.duo,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);padding:16px;border-radius:6px;min-width:0}
+.card h3,h3{font-size:17px;line-height:1.3;margin-bottom:6px;font-weight:650}
+.muted,figcaption,.note,footer{font-size:13px;color:var(--quiet)}.big{font-size:clamp(23px,2.4vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.035em}
+.blue{color:var(--blue)}.teal{color:var(--teal)}.orange{color:var(--orange)}.metrics{padding:15px 0 17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:21px}
+.metrics div+div{border-left:1px solid var(--line);padding-left:18px}.metrics strong{display:block;margin:4px 0}
+canvas{display:block;width:100%;background:#edf1f3;cursor:crosshair;image-rendering:pixelated;touch-action:pan-y;margin:12px 0 10px}
+.square{width:11px;height:11px;display:inline-block;border-radius:1px;margin-right:5px}.legend{font-size:13px;display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:10px}
+.callout{background:#e9f2f0;padding:14px 18px;margin:16px 0;border-left:3px solid var(--teal)}
+.rule{margin:26px 0 10px}.rule h3{margin:0}.minor{font-size:13px;color:var(--teal);font-weight:600;background:transparent;padding:5px 10px}
+.scroll{overflow:auto;max-height:510px;border:1px solid var(--line);background:white;border-radius:4px}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}
+td,th{padding:9px 13px;text-align:right;border-bottom:1px solid #e4e9e9}
+td:first-child,th:first-child{text-align:left}th{color:#384e59;font-size:12px;background:#edf2f3;position:sticky;top:0;z-index:1}
+tbody tr:hover{background:#f1f6f5}.note{margin-top:9px;line-height:1.6}section+section{margin-top:28px}
+.bar{height:10px;background:#e9eeef;position:relative;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%}
+.band{display:grid;grid-template-columns:minmax(70px,1fr) 3fr 71px;gap:12px;align-items:center;font-size:14px;margin:13px 0}
+.band b{text-align:right}.range{width:min(100%,390px);font-size:15px}.range input{width:100%;min-height:26px}
+svg.chart{width:100%;display:block;max-height:310px;margin-top:6px}.chart text{font-family:Arial,sans-serif;font-size:13px;fill:#415761}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px}footer a{margin-right:14px}
+details{border-top:1px solid var(--line);padding:15px 0}summary{font-weight:600;cursor:pointer}details p{margin-top:8px}
+#probe{min-height:2.25em;padding-top:9px;font-size:13px;color:var(--quiet)}.linkbtn{display:inline-block;background:var(--teal);color:white;padding:9px 14px;text-decoration:none;font-weight:600;border-radius:4px;font-size:14px}
+@media(max-width:850px){.duo{grid-template-columns:1fr}.card{padding:12px}.cols{gap:9px}.lead{grid-template-columns:1fr}.cols h3{font-size:15px}nav{gap:0 16px}nav button{font-size:13px;padding:10px 0}.metrics{gap:6px}.metrics div+div{padding-left:10px}.big{font-size:23px}}
+@media(max-width:650px){.cols{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metrics div{display:grid;grid-template-columns:1fr auto;align-items:center}.metrics div+div{border-left:0;padding:5px 0 0;border-top:1px solid var(--line)}.metrics .muted{grid-column:1/-1}.mast{gap:4px}.smallcap{font-size:10px;letter-spacing:1px}.mast span:last-child{font-size:12px}header p{padding-bottom:18px}h1{padding-top:17px}.controls>label{width:100%}select{width:100%}.cols canvas{max-width:410px;margin:12px auto}nav{margin-bottom:20px}td,th{padding:7px 10px}.wrap{padding:0 4.4%}.rule{gap:8px}.chart text{font-size:16px}}
+@media print{nav,.minor,footer{display:none}.scroll{max-height:none;overflow:visible}table{font-size:10px}td,th{padding:3px}.card,.metrics{break-inside:avoid}body{background:white}header,header p,.mast strong{background:white;color:#152e3b}}
+</style></head>
+<body><header><div class="wrap">
+<div class="mast"><strong class="logo smallcap"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path stroke="#7fcdc5" fill="none" stroke-width="1.7" d="M1 4h17v12H1zM8 7h17v12H8z"/><path fill="#fff" d="M8 7h10v9H8z"/></svg>Satellite stereo &nbsp; / &nbsp; Research data</strong><span>Release 1.0 &nbsp; · &nbsp; <a href="https://github.com/PRSG-Lab/roma-satellite-stereo">GitHub ↗</a></span></div>
+<h1>Integrating RoMa v2 correspondence matching with dense stereo for multi-sensor satellite 3D reconstruction</h1>
+<p>Namhoon Kim &nbsp;·&nbsp; Suhong Yoo &nbsp; / &nbsp; Four sensors, five stereo pairs and twelve study areas</p></div></header>
+<div class="wrap"><nav aria-label="Analyses" id="nav"></nav><main id="main"><noscript>Enable JavaScript to use the interactive figures. The CSV files and Python programs accompany this release.</noscript></main>
+<footer class="row"><span>Kim &amp; Yoo · Intermediate statistics under CC BY 4.0 · Software under MIT</span><span><a href="https://github.com/PRSG-Lab/roma-satellite-stereo#readme">Methods and data</a><a href="#archive">Reproduction files</a></span></footer></div>
+<script>
+'use strict';
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id), names={DJN:'Daejeon',SEL:'Seoul',BUE:'San Fernando',MRS:'Marseille'}, pairs={DJN:'Daejeon',SEL:'Seoul',BUE:'San Fernando',MRSA:'Marseille A',MRSB:'Marseille B'}, match={C:'Census-SGM',F:'FoundationStereo'}, models=['Base','SIFT','RoMa v2'], pages={support:'Spatial support',outcomes:'Reconstruction',gates:'Acceptance rule',accuracy:'Height agreement',controls:'Controlled trials',archive:'Data catalogue'};
+const S={pair:'DJN',site:'DJN',matcher:'C',ref:'BUE',model:'sift',cut:60,cm:200,arm:'C2',filter:'primary',mode:'own',trial:'BUE'};
+const colors=['#758993','#206aa1','#008176'], dark='#125787', orange='#ce612b';
+const num=(n,d=0)=>n===''||n==null?'—':(+n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−'),sg=(n,d=3)=>(+n>0?'+':'')+num(n,d);
+const lead=(i,title,desc)=>'<div class="lead"><div><div class="eyebrow">0'+i+' &nbsp; / &nbsp; '+Object.values(pages)[i-1]+'</div><h2>'+title+'</h2><p class="explain">'+desc+'</p></div></div>';
+const pick=(k,l,opts)=>'<label>'+l+'<select id="'+k+'" data-key="'+k+'">'+Object.entries(opts).map(([v,t])=>'<option value="'+v+'" '+(S[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+const controls=(...t)=>'<div class="controls">'+t.join('')+'</div>';
+const metrics=(...m)=>'<div class="metrics">'+m.map(([h,v,c])=>'<div><span>'+h+'</span><strong class="big">'+v+'</strong><span class="muted">'+c+'</span></div>').join('')+'</div>';
+const note=t=>'<p class="note">'+t+'</p>',box=t=>'<p class="callout">'+t+'</p>';
+let downloads=[];
+function save(label,rows){return '<button class="minor" data-dl="'+(downloads.push([label,rows])-1)+'">Download CSV ↓</button>'}
+function rule(title,rows,file){return '<div class="rule"><h3>'+title+'</h3>'+(rows?.length?save(file,rows):'')+'</div>'}
+const table=(heads,rows)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+heads.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const bars=(title,arr,m,d,unit,labels=models)=>'<article class="card"><h3>'+title+'</h3>'+arr.map((x,i)=>'<div class="band"><span>'+labels[i]+'</span><div class="bar"><i style="background:'+colors[i]+';width:'+100*x/m+'%"></i></div><b>'+num(x,d)+unit+'</b></div>').join('')+'</article>';
+const legend=(cols,text)=>'<div class="legend">'+text.map((v,i)=>'<span><i class="square" style="background:'+cols[i]+'"></i>'+v+'</span>').join('')+'</div>';
+function download(i){
+ const [file,rs]=downloads[i],cols=Object.keys(rs[0]),esc=s=>'"'+String(s??'').replaceAll('"','""')+'"';
+ const blob=new Blob([[cols,...rs.map(r=>cols.map(k=>r[k]))].map(row=>row.map(esc).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function chart(rows,x,ys,cols,selected,ymax,xlabel){
+ const l=44,w=460,h=180,b=208,xmin=+rows[0][x],xmax=+rows.at(-1)[x],xx=v=>l+w*(v-xmin)/(xmax-xmin), yy=v=>b-h*v/ymax;
+ let g='<svg role="img" aria-label="'+xlabel+'" class="chart" viewBox="0 0 535 260">';
+ for(let i=0;i<=4;i++){let y=yy(ymax*i/4),v=xmin+(xmax-xmin)*i/4;g+='<path d="M44 '+y+'h460" stroke="#dae3e4"/><text x="37" y="'+(y+4)+'" text-anchor="end">'+(+((ymax*i/4).toFixed(2)))+'</text><text x="'+xx(v)+'" y="228" text-anchor="middle">'+v+'</text>'}
+ g+='<text x="275" y="254" text-anchor="middle">'+xlabel+'</text>';
+ ys.forEach((k,i)=>g+='<polyline fill="none" stroke="'+cols[i]+'" stroke-width="2.5" '+(i===1?'stroke-dasharray="7 3"':'')+' points="'+rows.map(r=>xx(+r[x])+','+yy(+r[k])).join(' ')+'"/>');
+ g+='<path stroke="#132e3d" stroke-width="1.4" stroke-dasharray="3 3" d="M'+xx(selected)+' 20V211"/>';return g+'</svg>'
+}
+function support(){
+ const p=S.pair,info=D.support.filter(r=>r.pair===p),both=info.filter(r=>r.source===r.model&&r.domain==='all'),ex=info.find(r=>r.source==='roma'&&r.model===S.model&&r.domain==='exclusive'),blk=D.maps[p];
+ const [w,h]=({DJN:[95,89],SEL:[94,73],BUE:[168,144]})[p]||[120,127], hit=S.model==='sift'?6:7;
+ const a=both[0],b=both[1],clr=['#eaf0f2','#a1bfdb','#538bb8','#2c6392','#123d63'];
+ $('main').innerHTML=lead(1,'Where do the two methods find ties?','Each square represents a 256 × 256 pixel block in the reference image. Counts refer to the sample used for relative orientation. The same grid underlies all three panels.')+
+ controls(pick('pair','Stereo pair',pairs),pick('model','Correction for the third panel',{sift:'SIFT',roma:'RoMa v2'}))+
+ '<div class="cols">'+[a,b,ex].map((r,i)=>'<figure class="card"><h3>'+(i===0?'SIFT':i===1?'RoMa v2':'Additional RoMa v2 blocks')+'</h3><span class="big">'+num(r.blocks)+'</span> <span class="muted">'+(i===2?'exclusive blocks':'occupied blocks')+'</span><canvas id="map'+i+'" width="'+w*5+'" height="'+h*5+'" role="img" aria-label="'+num(r.blocks)+' occupied image blocks"></canvas><figcaption>'+(i===2?num(r.supported)+' contain a tie within 4 px':num(r.ties)+' fitting ties')+'</figcaption></figure>').join('')+'</div>'+
+ legend([clr[1],clr[2],clr[3],clr[4],'#008176',orange],['1 tie','2–4','5–15','16 or more','Additional, within 4 px','Additional, outside 4 px'])+
+ '<div id="probe">Move the pointer over a block or tap the grid to read the tie counts.</div>'+
+ box('RoMa v2 occupies '+num(b.blocks-a.blocks).replace('−','−')+' more blocks overall in '+pairs[p]+'. Of the '+num(ex.blocks)+' blocks unique to RoMa v2, '+num(100*ex.P,1)+'% contain a tie within 4 px under the '+(S.model==='sift'?'SIFT':'RoMa v2')+' correction.')+
+ rule('Cross-scoring on the fitting samples',info,'support_'+p)+
+ table(['Tie source','Correction','Ties','Qualifying ties','Q (%)','P (%)'],info.filter(r=>r.domain==='all').map(r=>[lab(r.source),lab(r.model),num(r.ties),num(r.hits),num(r.Q*100,3),num(r.P*100,3)]))+
+ note('Q gives equal weight to each occupied block and averages its fraction of ties within 4 px. P measures the fraction of occupied blocks containing at least one such tie. Each source samples different image features. The four scores quantify internal agreement.')+
+ rule('Block counts',blk.map(row=>Object.fromEntries(D.block_header.map((k,i)=>[k,i===0?p:row[i-1]]))),'blocks_'+p)+note('Column and row indices start at zero in the upper left. The download includes all occupied blocks. Empty blocks have zero counts for both sources.');
+ const lookup=new Map(blk.map(r=>[r[1]*w+r[0],r]));
+ for(let i=0;i<3;i++){
+  const c=$('map'+i),ctx=c.getContext('2d');ctx.fillStyle=clr[0];ctx.fillRect(0,0,c.width,c.height);
+  for(const r of blk){
+   const v=r[i+2];if(i<2?!v:(r[2]||!r[3]))continue;
+   ctx.fillStyle=i===2?(r[hit]?'#008176':orange):clr[v>=16?4:v>=5?3:v>=2?2:1];ctx.fillRect(r[0]*5,r[1]*5,5,5);
+  }
+  c.onpointermove=c.onpointerdown=e=>{const t=c.getBoundingClientRect(),x=Math.min(w-1,Math.floor((e.clientX-t.left)/t.width*w)),y=Math.min(h-1,Math.floor((e.clientY-t.top)/t.height*h)),r=lookup.get(y*w+x);
+    $('probe').textContent='Column '+x+' · Row '+y+'     /     SIFT '+(r?.[2]||0)+' ties     /     RoMa v2 '+(r?.[3]||0)+' ties     /     '+(r?.[hit]||0)+' RoMa v2 ties within 4 px under '+lab(S.model)+'.'};
+ }
+}
+const lab=x=>x==='sift'?'SIFT':x==='roma'?'RoMa v2':'Base';
+const mean=a=>a.reduce((s,v)=>s+(+v),0)/a.length;
+function outcomes(){
+ const m=S.matcher,p=S.site,rows=D.runs.filter(r=>r.site===p&&r.arm[0]===m&&['primary','replay'].includes(r.series)), valid=rows.filter(r=>r.status!=='skipped');
+ const vals=k=>[0,1,2].map(j=>mean(valid.filter(r=>r.arm[1]==j).map(r=>r[k]))),cov=vals('coverage_pct'),den=vals('points_m2'),d=D.dz.filter(r=>r.area.startsWith(p)&&r.matcher===m);
+ const order=valid.slice().sort((a,b)=>(a.aoi+a.arm).localeCompare(b.aoi+b.arm));
+ const a=D.pairs.find(r=>r.site===p),ext=D.extent.filter(r=>r.aoi.startsWith(p)&&r.arm[0]===m);
+ const cfg=D.pooled.filter(r=>r.arm[0]===m),seg=D.mr.filter(r=>r.arm[0]===m);
+ $('main').innerHTML=lead(2,'Observed area and point density','Each study area spans 1 km². Coverage counts occupied 1 m cells. Point density divides the number of retained points by the full area. Three equal areas contribute to each city mean.')+
+ controls(pick('site','Study site',names),pick('matcher','Dense matcher',match))+
+ '<div class="duo">'+bars('Observed area (%)',cov,100,3,'')+bars('Point density (m⁻²)',den,Math.ceil(Math.max(...den)),3,'')+'</div>'+
+ box(a.sensor+' · '+match[m]+'. Relative to SIFT, the change under RoMa v2 was '+sg(cov[2]-cov[1],4)+' percentage points in coverage and '+sg(den[2]-den[1],4)+' points per m².'+(p==='DJN'?' The SIFT observations come from the six diagnostic runs after the initial rejection.':''))+
+ rule('Measurements by area',rows,'measurements_'+p+m)+table(['Area','Arm','Adjustment','Series','Cells','Points','Coverage (%)','Points m⁻²'],order.map(r=>[r.aoi,r.arm,models[r.arm[1]],r.status==='empty'?'empty':r.series,num(r.observed_cells),num(r.points),num(r.coverage_pct,4),num(r.points_m2,4)]))+
+ rule('Height change on shared cells',d,'paired_'+p+m)+table(['Area','Shared','Gained','Lost','Median Δh (m)','P95 |Δh| (m)'],d.map(r=>[r.area===p?'Pooled':r.area,num(r.shared_n),num(r.gained_n),num(r.lost_n),num(r.median_dz_m,4),num(r.abs_p95_dz_m,3)]))+
+ note('Δh equals the RoMa v2 height minus the SIFT height at the same location. These differences measure inter-product agreement. Independent reference comparisons cover San Fernando and Marseille.')+
+ (ext.length?rule('Central 500 m square',ext,'extent_'+p+m)+table(['Area','Arm','Processing width (m)','Occupied cells','Coverage (%)','Points m⁻²'],ext.map(r=>[r.aoi,r.arm,num(r.edge_m),num(r.centre500_cells),num(r.centre_obs_pct,4),num(r.centre_points_m2,4)]))+note('All three windows share the same central 250,000 cells. The 1 km window reuses the primary product.'):'')+
+ (p==='MRS'?rule('Marseille pair configurations',seg,'marseille_'+m)+table(['Arm','Pairs','Coverage (%)','Points m⁻²','Own RMSE (m)','Shared RMSE (m)','Within 2 m (%)'],cfg.map(r=>[r.arm,r.pairs,num(r.coverage_pct,3),num(r.points_m2,3),num(r.own_RMSE_m,3),num(r.common_RMSE_m,3),num(r.area_2m_pct,3)]))+note('A and B share the central acquisition. Outer joins the earliest and latest acquisitions. Each row pools three squares. The CSV reports the underlying area summaries.'):'');
+}
+function slider(k,t,lo,hi,label){return '<label class="range">'+t+' <output id="readout">'+label+'</output><input type="range" id="range" min="'+lo+'" max="'+hi+'" value="'+S[k]+'"></label>'}
+function live(k,fn){$('range').oninput=e=>{S[k]=+e.target.value;fn()}}
+function gates(){
+ $('main').innerHTML=lead(3,'How does the acceptance rule affect coverage?','The original rule required Q and P of at least 60%, 24 qualifying ties and four supporting blocks. The sensitivity analysis applies one cutoff to both fractions and keeps the fitted corrections fixed.')+
+ controls(slider('cut','Common cutoff for Q and P',40,80,S.cut+'%'))+
+ '<div id="decision"></div>'+rule('Mean coverage difference (percentage points)',D.limits,'acceptance_thresholds')+
+ '<div class="duo"><figure class="card" id="curve"></figure><div class="card"><h3>Three treatments of a rejected pair</h3><p><b>Zero.</b> Assign zero coverage to skipped conditions.</p><p class="explain"><b>Fallback.</b> Use the corresponding base-camera coverage.</p><p class="explain"><b>Replay.</b> Use measured outcomes for all fitted corrections. The six additional Daejeon runs supply the original missing values.</p><p class="note">Each comparison averages 24 area–matcher contrasts. The five camera decisions share images and regions. Marseille A and B share one image.</p></div></div>'+
+ rule('Decisions by stereo pair',D.models,'adjustments')+'<div id="decisions"></div>'+note('The 4 px transverse tolerance applies to each correspondence. The slider changes the required fraction of support across the occupied blocks.');
+ function update(){
+ const r=D.limits.find(r=>+r.threshold_pct===S.cut);$('readout').textContent=S.cut+'%  ·  SIFT '+r.sift_pairs+'/5  ·  RoMa v2 '+r.roma_pairs+'/5';
+ $('decision').innerHTML=metrics(...['zero','fallback','replay'].map((k,i)=>[['Zero','Fallback','Replay'][i],sg(r[k+'_delta_pp'],4)+' pp','RoMa v2 minus SIFT']));
+ $('curve').innerHTML=chart(D.limits,'threshold_pct',['zero_delta_pp','fallback_delta_pp','replay_delta_pp'],[orange,dark,'#008176'],S.cut,12,'Acceptance threshold (%)')+legend([orange,dark,'#008176'],['Zero','Fallback','Replay']);
+ $('decisions').innerHTML=table(['Pair','Source','Q (%)','P (%)','Decision','Transverse fit (px)','Along parallax (px)'],D.models.map(q=>[pairs[q.pair],lab(q.source),num(100*q.Q,3),num(100*q.P,3),Math.min(+q.P,+q.Q)*100>=S.cut?'Accepted':'Rejected',num(q.translation_px,4),num(q.along_px,4)]))
+ }
+ update();live('cut',update)
+}
+function accuracy(){
+ const p=S.ref,m=S.matcher,rs=D.errors.filter(r=>r.site===p&&r.support===S.mode),r=D.tolerance.filter(x=>x.site===p),a=D.uncertainty.filter(t=>t.site===p),sel=a.find(t=>t.matcher===m),b=D.area.filter(t=>t.aoi.startsWith(p)&&t.matcher===m);
+ $('main').innerHTML=lead(4,'Agreement with airborne elevations','The vertical error is the satellite elevation minus the airborne reference. The coverage measure A(t) divides the count within tolerance t by the full valid reference area, including cells with missing satellite observations.')+
+ controls(pick('ref','Reference site',{BUE:names.BUE,MRS:names.MRS}),pick('matcher','Dense matcher',match))+
+ '<div class="duo"><figure class="card"><h3>Reference area within tolerance (%)</h3><div id="curve"></div></figure><div class="card">'+slider('cm','Absolute vertical tolerance',0,500,num(S.cm/100,2)+' m')+'<div id="levels"></div><p class="note">'+num(r[0].reference_n)+' valid 1 m cells across three study areas.</p>'+save('tolerance_'+p,r)+'</div></div>'+
+ rule('Height errors',rs,'height_errors_'+p+'_'+S.mode)+controls(pick('mode','Evaluation footprint',{own:'Each reconstruction',common:'All six reconstructions in common'}))+
+ table(['Arm','Adjustment','Cells','Bias (m)','MAE (m)','RMSE (m)','NMAD (m)','P95 |error| (m)'],rs.map(t=>[t.arm,models[t.arm[1]],num(t.n),sg(t.bias_m),num(t.mae_m,3),num(t.rmse_m,3),num(t.nmad_m,3),num(t.p95_abs_m,3)]))+
+ note('C denotes Census-SGM and F denotes FoundationStereo. The evaluation footprint affects the error table. The tolerance curves retain the full reference denominator.')+
+ rule('Change in area within 2 m',b,'area_blocks_'+p+m)+
+ box('RoMa v2 minus SIFT for '+match[m]+' across '+names[p]+': '+sg(sel.sift_pp)+' pp. The 95% paired block interval spans '+sg(sel.sift_lo)+' to '+sg(sel.sift_hi)+' pp across 10,000 resamples.')+
+ '<div class="cols">'+[1,2,3].map(i=>'<figure class="card"><h3>'+p+'0'+i+'</h3><canvas width="300" height="300" role="img" aria-label="100 m blocks for '+p+'0'+i+'" id="matrix'+i+'"></canvas><figcaption id="msg'+i+'">100 blocks · 100 m sides</figcaption></figure>').join('')+'</div>'+
+ legend([orange,'#f1f1ee',dark],['Loss','No change','Gain'])+note('The colour scale saturates at ±2 percentage points. Each square records the change in the percentage of valid reference cells within 2 m. Select a block to inspect the counts. The maps show a difference in area fractions.')+
+ rule('Bootstrap intervals',a,'uncertainty_'+p)+table(['Matcher','Change vs base (pp)','95% interval','Change vs SIFT (pp)','95% interval'],a.map(q=>[match[q.matcher],sg(q.base_pp),sg(q.base_lo)+' to '+sg(q.base_hi),sg(q.sift_pp),sg(q.sift_lo)+' to '+sg(q.sift_hi)]));
+ function update(){const rr=r[S.cm];$('readout').textContent=num(S.cm/100,2)+' m';$('curve').innerHTML=chart(r.map(t=>({x:t.tolerance_cm/100,...Object.fromEntries(models.map((k,j)=>[k,100*t[m+j]/t.reference_n]))})),'x',models,colors,S.cm/100,100,'Absolute vertical tolerance (m)')+legend(colors,models);
+ $('levels').innerHTML=bars('A(t) · '+match[m],models.map((_,i)=>100*rr[m+i]/rr.reference_n),100,3,'%')}
+ update();live('cm',update);
+ for(const i of [1,2,3]){let c=$('matrix'+i),ctx=c.getContext('2d'),a=b.filter(t=>t.aoi===p+'0'+i),del=t=>100*(t.roma_n-t.sift_n)/t.reference_n;
+ for(const t of a){let x=t.block%10*30,y=Math.floor(t.block/10)*30;ctx.fillStyle='#f1f1ee';ctx.fillRect(x,y,29,29);ctx.globalAlpha=Math.min(1,Math.abs(del(t))/2);ctx.fillStyle=del(t)<0?orange:dark;ctx.fillRect(x,y,29,29);ctx.globalAlpha=1}
+ c.onpointermove=c.onpointerdown=e=>{const v=c.getBoundingClientRect(),n=Math.floor((e.clientX-v.left)*10/v.width)+10*Math.floor((e.clientY-v.top)*10/v.height),t=a.find(t=>+t.block===n);if(t)$('msg'+i).textContent='Block '+n+' · '+sg(del(t))+' pp · SIFT '+num(t.sift_n)+' · RoMa v2 '+num(t.roma_n)};
+ }
+}
+function trials(){
+ const b=D.budget.filter(x=>x.pair===S.pair),inj=D.injected.filter(r=>r.pair===S.trial),dev=D.dev.filter(r=>r.pair===S.pair&&r.source==='pooled');
+ $('main').innerHTML=lead(5,'Sampling and geometric perturbations','Each matched sample draws the same number of ties from corresponding image blocks. Thirty repetitions at each of five sample sizes produce 1,500 fitted models across the five pairs and two sources.')+
+ controls(pick('pair','Pair for matched samples',pairs))+
+ rule('Matched correspondence counts',b,'budgets_'+S.pair)+table(['Source','Ties per draw','Passed / 30','Median Q (%)','5th–95th (%)','Median diagnostic (px)','Quadratic fits'],b.map(r=>[lab(r.source),num(r.budget),r.passed,num(100*r.q_p50,2),num(100*r.q_p05,2)+' – '+num(100*r.q_p95,2),num(r.dev_med_p50,3),r.quadratic]))+
+ note('The 5th and 95th percentiles describe variation across draws. The quadratic model was available for Seoul. The original decision rule applies to every draw.')+
+ rule('Diagnostic residuals at full sample size',dev,'diagnostic_'+S.pair)+table(['Correction','Pooled ties','Median |r| (px)','P95 |r| (px)','Within 4 px (%)'],dev.map(r=>[lab(r.model),num(r.ties),num(r.median_px,3),num(r.p95_px,3),num(100*r.fraction,2)]))+
+ rule('Controlled target offsets',inj,'offsets_'+S.trial)+controls(pick('trial','Pair for imposed offsets',{BUE:'San Fernando',MRSA:'Marseille A',MRSB:'Marseille B'}))+
+ note('The 96 trials impose a displacement in target image space. A transverse offset follows the local normal. A parallax offset follows the direction of height-induced displacement.')+
+ table(['Source','Axis','Input (px)','Remaining transverse (px)','Remaining parallax (px)','Accepted'],inj.map(r=>[lab(r.source),r.direction,sg(r.error_px,0),sg(r.transverse_px,5),sg(r.measured_along_px,5),+r.passed?'Yes':'No']));
+}
+function archive(){
+ const rs=D.runs.filter(t=>S.filter==='all'||t.series===S.filter);
+ $('main').innerHTML=lead(6,'Study records and reproduction files','The experiment ledger preserves the original decision for each planned condition. A separate record identifies each diagnostic replay and each additional Marseille reconstruction.')+
+ '<p><a class="linkbtn" href="https://github.com/PRSG-Lab/roma-satellite-stereo">Source code and intermediate data ↗</a></p>'+
+ rule('Image pairs',D.pairs,'acquisition_pairs')+table(['Pair','Sensor','Reference','Target','Convergence (°)','B/H'],D.pairs.map(r=>[r.pair,r.sensor,r.ref_date,r.target_date,num(r.convergence_deg,2),num(r.base_to_height,3)]))+
+ rule('Experiment ledger · '+rs.length+' records',rs,'ledger_'+S.filter)+controls(pick('filter','Experiment series',{primary:'72 primary conditions',extent:'8 additional extents',replay:'6 diagnostic replays',configuration:'36 additional Marseille configurations',all:'All 122 records'}))+
+ table(['Area','Arm','Width (m)','Pairs','Series','Outcome','Observed cells','Coverage (%)','Points m⁻²'],rs.map(r=>[r.aoi,r.arm,num(r.edge_m),r.pairs,r.series,r.status,num(r.observed_cells),num(r.coverage_pct,4),num(r.points_m2,4)]))+
+ note('An empty result contains zero observations. A skipped condition has no measured outcome. C and F identify Census-SGM and FoundationStereo. Digits 0, 1 and 2 identify the base, SIFT and RoMa v2 camera configurations.')+
+ rule('Reproduction')+'<details open><summary>Level 1 · Numerical tables and graphs</summary><p>Run <code>python reproduce.py --verify</code> with Python 3.10 or later and NumPy. The routine checks the intermediate files, writes nine numerical tables and produces six vector figures. The table audit covers 504 reported entries.</p></details><details><summary>Level 2 · Reanalysis of intermediate observations</summary><p>The program estimates transverse translations from block statistics, recovers terrain decisions, scores each camera adjustment on both correspondence samples, and resamples spatial blocks. The stored order statistics provide the median and upper quantiles. The experiment identifiers preserve the original observation footprints.</p></details><details><summary>Data scope and citation</summary><p>Namhoon Kim and Suhong Yoo. Intermediate statistics and analysis software, release 1.0. The release consists of statistical summaries and analysis code. The authors retain the source images, camera files, point clouds, elevation grids and airborne reference surfaces outside the archive.</p></details>';
+}
+function render(){
+ downloads=[];const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'support';
+ $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<button data-tab="'+k+'" aria-pressed="'+(key===k)+'">'+v+'</button>').join('');
+ ({support,outcomes,gates,accuracy,controls:trials,archive})[key]();
+}
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.tab)location.hash=d.tab;if(d.dl!==undefined)download(+d.dl)});
+document.addEventListener('change',e=>{const k=e.target.dataset.key;if(k){S[k]=e.target.value;render();$(k)?.focus({preventScroll:true})}});
+window.addEventListener('hashchange',()=>{render();$('nav').scrollIntoView({block:'nearest'})});render()
+</script></body></html>

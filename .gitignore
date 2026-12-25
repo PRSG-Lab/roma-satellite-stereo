@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+results/
+*.tif
+*.tiff
+*.las
+*.laz
+*.ply
+*.jp2
+*.zip
+*.rpb
+*.rpc
+*.npz
+*.npy
+*.png
+*.jpg

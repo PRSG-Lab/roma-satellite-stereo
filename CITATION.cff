@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this release and the corresponding study when using the analysis software."
+type: software
+title: "Analysis software for Integrating RoMa v2 correspondence matching with dense stereo for multi-sensor satellite 3D reconstruction"
+version: "1.0.0"
+authors:
+  - family-names: Kim
+    given-names: Namhoon
+    affiliation: Jeonbuk National University
+    orcid: "https://orcid.org/0000-0001-8504-4245"
+  - family-names: Yoo
+    given-names: Suhong
+    affiliation: Namseoul University
+    orcid: "https://orcid.org/0000-0002-2122-0534"
+license: MIT
+repository-code: "https://github.com/PRSG-Lab/roma-satellite-stereo"
+url: "https://prsg-lab.github.io/roma-satellite-stereo/"
