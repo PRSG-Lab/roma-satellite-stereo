@@ -1,6 +1,6 @@
 # Satellite stereo reconstruction across four sensors
 
-**Integrating RoMa v2 correspondence matching with dense stereo for 3D reconstruction from satellite imagery**
+**Evaluating RoMa v2 and SIFT for relative orientation and 3D reconstruction from satellite imagery**
 
 [Namhoon Kim](https://orcid.org/0000-0001-8504-4245) · Jeonbuk National University  
 [Suhong Yoo](https://orcid.org/0000-0002-2122-0534) · Namseoul University
@@ -71,4 +71,4 @@ The [height comparison](https://prsg-lab.github.io/roma-satellite-stereo/#accura
 
 ## Attribution and reuse
 
-Cite Namhoon Kim and Suhong Yoo, *Integrating RoMa v2 correspondence matching with dense stereo for 3D reconstruction from satellite imagery*, intermediate statistics and analysis software, release 1.0. Include the repository revision with derived analyses. The [data licence](DATA_LICENSE.md) covers the statistics under CC BY 4.0. The [MIT licence](LICENSE) covers the analysis programs and viewer code. The authors retain the third-party inputs under their original terms.
+Cite Namhoon Kim and Suhong Yoo, *Evaluating RoMa v2 and SIFT for relative orientation and 3D reconstruction from satellite imagery*, intermediate statistics and analysis software, release 1.0. Include the repository revision with derived analyses. The [data licence](DATA_LICENSE.md) covers the statistics under CC BY 4.0. The [MIT licence](LICENSE) covers the analysis programs and viewer code. The authors retain the third-party inputs under their original terms.

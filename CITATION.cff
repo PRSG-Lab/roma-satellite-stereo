@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this release and the corresponding study when using the analysis software."
 type: software
-title: "Analysis software for Integrating RoMa v2 correspondence matching with dense stereo for 3D reconstruction from satellite imagery"
+title: "Analysis software for Evaluating RoMa v2 and SIFT for relative orientation and 3D reconstruction from satellite imagery"
 version: "1.0.0"
 authors:
   - family-names: Kim
