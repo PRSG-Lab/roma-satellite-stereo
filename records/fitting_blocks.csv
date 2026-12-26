@@ -1,0 +1,11 @@
+pair,sampling,blocks,ties_per_block,no_qualifying_tie,no_qualifying_tie_pct,Q_pct
+DJN,exclusive,1261,28.4,461,36.6,58.9
+DJN,shared,3143,31.3,1136,36.1,61.6
+SEL,exclusive,803,28.2,16,2.0,95.0
+SEL,shared,2849,31.3,0,0.0,99.2
+BUE,exclusive,1162,31.7,0,0.0,100.0
+BUE,shared,12882,31.9,0,0.0,100.0
+MRSA,exclusive,881,13.2,641,72.8,20.8
+MRSA,shared,5238,31.4,54,1.0,98.7
+MRSB,exclusive,1053,14.6,776,73.7,20.5
+MRSB,shared,5213,31.3,36,0.7,99.1

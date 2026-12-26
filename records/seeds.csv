@@ -1,0 +1,14 @@
+stage,generator,seed_or_input,operation
+Reference partition,modulo 5,i+3*j+1729,Reserve 0 for assessment and 1 for development. Fit on 2 through 4.
+Fitting roles,SplitMix64,2^32*i+j+1729,One step including the initial increment. Reduce the unsigned result modulo five.
+Estimation subset,PCG64,1730,Sample up to 8192 estimation ties without replacement.
+Selection subset,PCG64,1731,Sample up to 8192 selection ties without replacement.
+Verification subset,PCG64,1732,Sample up to 8192 verification ties without replacement.
+Development SIFT,PCG64,"[20261225,p,0,20]",Rank eligible SIFT ties within shared development blocks.
+Development RoMa v2,PCG64,"[20261225,p,0,21]",Rank eligible RoMa v2 ties within shared development blocks.
+Development ordering,PCG64,"[20261225,p,0,3]",Use one common ordering of the selected blocks.
+Fitting SIFT,PCG64,"[20261225,p,r,10]",Rank SIFT ties within shared fitting blocks.
+Fitting RoMa v2,PCG64,"[20261225,p,r,11]",Rank RoMa v2 ties within shared fitting blocks.
+Fitting allocation,PCG64,"[20261225,p,r,3]",Randomise the shared block order within each sampling round.
+Repeated intersections,PCG64,"[20261225,p,a,m,13]",Draw 512 occupied cells per contributing pair and adjusted product without replacement.
+Spatial resampling,PCG64,20261223,Use 10000 paired bootstrap replicates of blocks within each square.

@@ -1,0 +1,9 @@
+square,source,dense,control,trial,dsm_identical,cloud_identical
+BUE01,SIFT,Census-SGM,All,NormalP75,1,1
+BUE01,RoMa v2,Census-SGM,All,NormalP75,1,1
+BUE01,SIFT,FoundationStereo,All,NormalP75,1,1
+BUE01,RoMa v2,FoundationStereo,All,NormalP75,1,1
+MRS01,SIFT,Census-SGM,All,NormalP75,1,1
+MRS01,RoMa v2,Census-SGM,All,NormalP75,1,1
+MRS01,SIFT,FoundationStereo,All,NormalP75,1,1
+MRS01,RoMa v2,FoundationStereo,All,NormalP75,1,1

@@ -15,6 +15,8 @@ In Daejeon, SIFT ties occupied 3,163 blocks and RoMa v2 ties occupied 4,404. Of 
 
 ## Reproduction
 
+[Reproducibility records](records/) document the spatial partition, sampling seeds, window counts and file comparisons. The verification script checks the withheld observations, fitting blocks and paired draws against the public geometry replay.
+
 Open [docs/index.html](docs/index.html) in a browser after extracting the archive. The six panels use embedded statistics and run offline. Each panel provides the numerical observations behind its graphics.
 
 The analysis runs on a CPU with Python 3.10 or later and NumPy. We tested Python 3.11.7 and NumPy 1.26.4. From the root of the extracted repository run

@@ -1,0 +1,6 @@
+pair,shared_blocks,sift_fit_sift_ties,sift_fit_sift_ties_pct,sift_fit_roma_ties,sift_fit_roma_ties_pct,roma_fit_sift_ties,roma_fit_sift_ties_pct,roma_fit_roma_ties,roma_fit_roma_ties_pct
+DJN,1050,578,55.05,651,62.00,578,55.05,650,61.90
+SEL,946,844,89.22,940,99.37,844,89.22,940,99.37
+BUE,4350,4121,94.74,4350,100.00,4122,94.76,4350,100.00
+MRSA,1742,1693,97.19,1724,98.97,1693,97.19,1724,98.97
+MRSB,1731,1678,96.94,1715,99.08,1678,96.94,1715,99.08
