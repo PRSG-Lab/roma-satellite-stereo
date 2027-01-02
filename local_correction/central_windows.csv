@@ -1,0 +1,5 @@
+aoi,arm,window_width_m,cell_spacing_m,full_1km_centre_observed_n,separate_250m_observed_n,separate_minus_cropped_n
+BUE01,C0,250,1,31894,,
+BUE01,C2,250,1,47855,,
+BUE03,C0,250,1,50558,50586,28
+BUE03,C2,250,1,41062,41226,164

@@ -1,0 +1,2 @@
+width_px,tiles,supported_tiles,image_pixels,fallback_pixels,crossing_edges,peak_centre_px,peak_east_px,peak_south_px,forward_max,central_max,max_aoi_envelope,limit
+2048,378,355,1585446912,46137344,47104,-1.9497684994305116,-0.44866648654022473,-1.0424926018501999,1.753983126325174,0.876991563162587,0.0004560060131810766,0.01

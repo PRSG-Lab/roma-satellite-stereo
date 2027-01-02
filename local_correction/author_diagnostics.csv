@@ -1,0 +1,7 @@
+area,setup,measurement,value,unit,record,precision
+BUE03,base_and_RoMa_v2,shared_development_blocks,25,blocks,development_replay,exact
+BUE03,base_and_RoMa_v2,withheld_ties,50,ties,development_replay,exact
+BUE03,base,median_signed_transverse,-0.089,px,development_replay,0.001
+BUE03,RoMa_v2,median_signed_transverse,1.861,px,development_replay,0.001
+BUE03,base,within_four_pixels,48,ties,development_replay,exact
+BUE03,RoMa_v2,within_four_pixels,49,ties,development_replay,exact
